@@ -43,6 +43,18 @@ Le workflow `.github/workflows/ci.yml` tourne sur chaque push et sur les PR vers
 
 `.github/workflows/codeql.yml` lance CodeQL (JavaScript/TypeScript et GitHub Actions) sur `main`, les PR et chaque semaine.
 
+## Images et releases
+
+L'image `blockchain` est publiée sur Docker Hub : [`qualite863/heirloom-blockchain`](https://hub.docker.com/r/qualite863/heirloom-blockchain).
+
+- Elle n'est poussée que si les contrôles bloquants sont verts et si Trivy ne trouve aucune faille OS high ou critical corrigeable.
+- Tags : `pr-<numéro>` pour une PR vers `main`, `X.Y.Z` pour une release, `sha-<commit court>` dans les deux cas. Jamais de `latest`.
+- Le workflow `.github/workflows/release.yml` lance semantic-release à chaque merge sur `main` : la version (tag `vX.Y.Z`) est calculée à partir des commits (`feat` → mineure, `fix` → patch, breaking change → majeure) et les notes vont dans les Releases GitHub.
+
+```bash
+docker pull qualite863/heirloom-blockchain:X.Y.Z
+```
+
 ## Workflow Git
 
 - `main` est protégée : on ne pousse jamais directement dessus.
