@@ -1,0 +1,17 @@
+name: heirloom
+
+services:
+  blockchain:
+    build:
+      context: ./blockchain
+      args:
+        NODE_VERSION: ${NODE_VERSION}
+    image: heirloom-blockchain:dev
+    volumes:
+      - ./blockchain:/app
+      - /app/node_modules
+      - hardhat-cache:/home/node/.cache
+    command: ["npx", "hardhat", "test"]
+
+volumes:
+  hardhat-cache:
