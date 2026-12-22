@@ -113,3 +113,10 @@ jobs:
           high=$(jq '[.results.detectors[]? | select(.impact == "High")] | length' slither.json)
           echo "Findings high : $high"
           test "$high" -eq 0
+
+  hadolint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Lint des Dockerfile
+        run: git ls-files -z -- '*Dockerfile' | xargs -0 docker run --rm -v "$PWD:/repo" -w /repo hadolint/hadolint:v2.17.0 hadolint --config .hadolint.yaml
