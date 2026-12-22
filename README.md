@@ -16,6 +16,8 @@ Coffre d'héritage numérique décentralisé (projet 5BLOC).
 
 Docker et Docker Compose uniquement : Node et Hardhat tournent dans un conteneur.
 
+L'image de base Node est figée dans `.env.example` par son tag (`NODE_VERSION`) et son digest (`NODE_DIGEST`) : on les met à jour ensemble.
+
 ## Démarrage
 
 ```bash
