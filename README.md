@@ -37,7 +37,7 @@ Le workflow `.github/workflows/ci.yml` tourne sur chaque push et sur les PR vers
 - **gitleaks** : recherche de secrets dans tout l'historique.
 - **lint** : solhint, eslint et prettier sur `blockchain/`.
 - **hadolint** : lint des Dockerfile.
-- **npm audit** : échec sur les failles high ou critical.
+- **npm audit** : signale les failles high et critical sans bloquer la CI (zod 3.x requis par hardhat 3.25.0).
 - **tests** : tests Hardhat avec couverture (artefact `coverage`) et statistiques de gas.
 - **slither** : analyse statique des contrats, échec sur les findings high.
 
