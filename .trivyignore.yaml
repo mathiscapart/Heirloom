@@ -1,0 +1,8 @@
+vulnerabilities:
+  - id: CVE-2026-124747
+    purls:
+      - pkg:apk/alpine/busybox
+      - pkg:apk/alpine/busybox-binsh
+      - pkg:apk/alpine/ssl_client
+    statement: L'image sert uniquement à compiler et tester les contrats et n'expose aucun service réseau.
+    expired_at: 2027-01-31
