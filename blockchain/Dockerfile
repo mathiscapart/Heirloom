@@ -1,5 +1,6 @@
 ARG NODE_VERSION
-FROM node:${NODE_VERSION}
+ARG NODE_DIGEST
+FROM node:${NODE_VERSION}@${NODE_DIGEST}
 
 RUN apk add --no-cache git
 

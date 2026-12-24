@@ -5,7 +5,8 @@ services:
     build:
       context: ./blockchain
       args:
-        NODE_VERSION: ${NODE_VERSION}
+        NODE_VERSION: ${NODE_VERSION:?}
+        NODE_DIGEST: ${NODE_DIGEST:?}
     image: heirloom-blockchain:dev
     volumes:
       - ./blockchain:/app

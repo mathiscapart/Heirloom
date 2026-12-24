@@ -121,3 +121,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Lint des Dockerfile
         run: git ls-files -z -- '*Dockerfile' | xargs -0 docker run --rm -v "$PWD:/repo" -w /repo hadolint/hadolint:v2.17.0 hadolint --config .hadolint.yaml
+
+  image:
+    needs: [commitlint, gitleaks, lint, tests, slither, hadolint]
+    uses: ./.github/workflows/image.yml
+    with:
+      push: ${{ github.event_name == 'pull_request' }}
+    secrets:
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
