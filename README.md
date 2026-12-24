@@ -1,5 +1,7 @@
 # Heirloom
 
+[![CI](https://github.com/mathiscapart/Heirloom/actions/workflows/ci.yml/badge.svg)](https://github.com/mathiscapart/Heirloom/actions/workflows/ci.yml)
+
 Coffre d'héritage numérique décentralisé (projet 5BLOC).
 
 ## Structure
@@ -22,7 +24,24 @@ docker compose build blockchain
 docker compose run --rm blockchain                          # tests Hardhat
 docker compose run --rm blockchain npx hardhat compile
 docker compose run --rm blockchain npx hardhat test --coverage
+docker compose run --rm blockchain npm run lint            # solhint + eslint
+docker compose run --rm blockchain npm run format          # prettier
+docker compose run --rm blockchain npm run format:check
 ```
+
+## CI
+
+Le workflow `.github/workflows/ci.yml` tourne sur chaque push et sur les PR vers `main` :
+
+- **commitlint** : messages au format conventional commits.
+- **gitleaks** : recherche de secrets dans tout l'historique.
+- **lint** : solhint, eslint et prettier sur `blockchain/`.
+- **hadolint** : lint des Dockerfile.
+- **npm audit** : signale les failles high et critical sans bloquer la CI (zod 3.x requis par hardhat 3.25.0).
+- **tests** : tests Hardhat avec couverture (artefact `coverage`) et statistiques de gas.
+- **slither** : analyse statique des contrats, échec sur les findings high.
+
+`.github/workflows/codeql.yml` lance CodeQL (JavaScript/TypeScript et GitHub Actions) sur `main`, les PR et chaque semaine.
 
 ## Workflow Git
 

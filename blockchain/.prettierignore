@@ -1,0 +1,6 @@
+artifacts/
+cache/
+coverage/
+types/
+node_modules/
+package-lock.json
